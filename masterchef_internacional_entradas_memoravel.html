@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MasterChef Internacional — Entradas e Acepipes</title>
+<style>
+:root{
+  --bg:#111827; --panel:#1f2937; --card:#f8fafc; --ink:#0f172a; --muted:#64748b;
+  --accent:#f59e0b; --accent2:#22c55e; --danger:#ef4444; --blue:#38bdf8; --purple:#a78bfa;
+  --white:#fff; --shadow:0 20px 60px rgba(0,0,0,.28); --radius:24px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top,#334155,#0f172a 60%);color:var(--white)}
+button,input,select,textarea{font:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.3px;margin-right:auto}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:white;border-radius:999px;padding:9px 13px;cursor:pointer}
+.pill:hover{background:rgba(255,255,255,.2)}
+.wrap{max-width:1280px;margin:auto;padding:22px}
+.hero{min-height:78vh;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+h1{font-size:clamp(42px,6vw,88px);line-height:.93;margin:0 0 18px;font-weight:1000}
+h2{font-size:clamp(30px,4vw,56px);margin:0 0 16px}
+h3{font-size:clamp(22px,2.4vw,34px);margin:0 0 12px}
+.lead{font-size:clamp(20px,2.2vw,30px);line-height:1.25;color:#e2e8f0}
+.panel{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.card{background:var(--card);color:var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.grid{display:grid;gap:18px}
+.grid3{grid-template-columns:repeat(3,1fr)}
+.grid2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.hero,.grid2,.grid3{grid-template-columns:1fr}}
+.bigbtn{border:0;border-radius:22px;background:linear-gradient(135deg,var(--accent),#f97316);color:#111827;font-weight:900;font-size:22px;padding:18px 24px;cursor:pointer;box-shadow:0 15px 30px rgba(245,158,11,.3)}
+.bigbtn.secondary{background:linear-gradient(135deg,#38bdf8,#6366f1);color:white}
+.bigbtn.green{background:linear-gradient(135deg,#22c55e,#16a34a);color:white}
+.bigbtn.red{background:linear-gradient(135deg,#ef4444,#f97316);color:white}
+.screen{display:none;animation:fade .25s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+.team{border-top:10px solid var(--accent);position:relative;overflow:hidden}
+.team:nth-child(2){border-color:var(--blue)}
+.team:nth-child(3){border-color:var(--purple)}
+.score{font-size:70px;font-weight:1000;line-height:1}
+.team input{width:100%;font-size:24px;font-weight:800;border:2px solid #e5e7eb;border-radius:14px;padding:10px;margin-bottom:10px}
+.scoreBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.scoreBtns button{border:0;border-radius:12px;padding:10px 14px;font-weight:900;cursor:pointer}
+.plus{background:#dcfce7;color:#166534}.minus{background:#fee2e2;color:#991b1b}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.menuCard{cursor:pointer;transition:.2s;border:2px solid transparent}
+.menuCard:hover{transform:translateY(-4px);border-color:var(--accent)}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#e0f2fe;color:#075985;padding:6px 10px;font-weight:800;margin:3px}
+.question{font-size:clamp(26px,4vw,54px);font-weight:1000;line-height:1.05;margin:16px 0;color:#111827}
+.answer{display:none;font-size:clamp(24px,3vw,44px);font-weight:900;background:#dcfce7;color:#14532d;padding:18px;border-radius:18px;margin-top:16px}
+.answer.show{display:block}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+.option{background:#f1f5f9;border:3px solid #e2e8f0;border-radius:18px;padding:16px;font-weight:900;font-size:22px}
+.media{width:100%;height:330px;object-fit:cover;border-radius:22px;background:#e2e8f0}
+.emojiHero{font-size:120px;text-align:center;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}
+.timer{font-size:56px;font-weight:1000;font-variant-numeric:tabular-nums}
+.timerBox{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.timeline{display:grid;gap:10px}
+.timeRow{display:grid;grid-template-columns:120px 1fr;gap:10px;background:rgba(255,255,255,.09);border-radius:16px;padding:12px;border:1px solid rgba(255,255,255,.12)}
+.wheelWrap{display:grid;place-items:center;gap:18px}
+.wheel{width:min(78vw,430px);height:min(78vw,430px);border-radius:50%;background:conic-gradient(#f59e0b 0 45deg,#22c55e 45deg 90deg,#38bdf8 90deg 135deg,#a78bfa 135deg 180deg,#ef4444 180deg 225deg,#14b8a6 225deg 270deg,#f97316 270deg 315deg,#e879f9 315deg 360deg);border:12px solid white;box-shadow:var(--shadow);display:grid;place-items:center;transition:transform 3s cubic-bezier(.2,.9,.1,1);position:relative}
+.wheel:after{content:"▼";position:absolute;top:-42px;font-size:42px;color:white}
+.wheel span{background:white;color:#111827;border-radius:999px;padding:16px 22px;font-weight:1000;font-size:28px}
+.videoFrame{width:100%;aspect-ratio:16/9;border:0;border-radius:22px;background:#000}
+.statement{font-size:34px;font-weight:900;line-height:1.15}
+.greenRed{display:flex;gap:12px;flex-wrap:wrap}.greenRed button{flex:1;min-width:220px}
+.table{width:100%;border-collapse:collapse;color:#111827;background:white;border-radius:18px;overflow:hidden}
+.table th,.table td{padding:12px;border-bottom:1px solid #e5e7eb;text-align:left}.table th{background:#f1f5f9}
+.teacherNote{background:#fffbeb;border:2px dashed #f59e0b;color:#78350f;border-radius:18px;padding:14px;font-weight:700}
+.simple .extraText{display:none}
+.large{font-size:120%}
+.contrast{background:#000!important;color:#fff!important}.contrast .card{background:#fff;color:#000}
+.footerSpace{height:30px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">🌍 MasterChef Internacional — Entradas e Acepipes</div>
+  <button class="pill" onclick="show('home')">Início</button>
+  <button class="pill" onclick="show('teams')">Equipas</button>
+  <button class="pill" onclick="show('menu')">Desafios</button>
+  <button class="pill" onclick="show('score')">Ranking</button>
+  <button class="pill" onclick="toggleSimple()">Modo simples</button>
+  <button class="pill" onclick="document.body.classList.toggle('large')">A+</button>
+  <button class="pill" onclick="document.body.classList.toggle('contrast')">Contraste</button>
+</div>
+
+<div class="wrap">
+<section id="home" class="screen active">
+  <div class="hero">
+    <div>
+      <h1>Grande Final<br>Gastronómica</h1>
+      <p class="lead">Uma viagem por entradas e acepipes internacionais em formato de concurso por equipas.</p>
+      <div class="grid grid2">
+        <button class="bigbtn" onclick="show('teams')">Começar competição</button>
+        <button class="bigbtn secondary" onclick="show('timeline')">Ver plano da sessão</button>
+      </div>
+      <p class="extraText">Ideal para projetar. Os alunos respondem oralmente, no caderno ou no quadro. Não exige materiais impressos.</p>
+    </div>
+    <div class="panel">
+      <div class="emojiHero">🍤🌮🥟</div>
+      <h3>Missão da turma</h3>
+      <p class="lead">Ganhar pontos, defender escolhas, resolver problemas de higiene e provar que sabem pensar como profissionais de cozinha.</p>
+      <div>
+        <span class="badge">3 equipas</span><span class="badge">vídeos</span><span class="badge">imagens</span><span class="badge">quiz</span><span class="badge">boss final</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline" class="screen">
+  <h2>Plano sugerido para a sessão</h2>
+  <div class="timeline">
+    <div class="timeRow"><b>00:00–00:20</b><span>Abertura, regras, equipas e escolha dos nomes.</span></div>
+    <div class="timeRow"><b>00:20–01:05</b><span>Desafio 1 — “Adivinha o prato” com imagens.</span></div>
+    <div class="timeRow"><b>01:05–01:45</b><span>Desafio 2 — “Ingredientes misteriosos”.</span></div>
+    <div class="timeRow"><b>01:45–02:00</b><span>Pausa curta.</span></div>
+    <div class="timeRow"><b>02:00–02:45</b><span>Desafio 3 — “Detetives HACCP”.</span></div>
+    <div class="timeRow"><b>02:45–03:20</b><span>Desafio 4 — Verdadeiro/Falso com cartões imaginários: mão direita = verdadeiro, mão esquerda = falso.</span></div>
+    <div class="timeRow"><b>03:20–03:35</b><span>Pausa curta.</span></div>
+    <div class="timeRow"><b>03:35–04:10</b><span>Desafio 5 — Vídeo relâmpago + perguntas.</span></div>
+    <div class="timeRow"><b>04:10–04:40</b><span>Roda da Sorte Gastronómica.</span></div>
+    <div class="timeRow"><b>04:40–05:00</b><span>Boss Final — criar e defender um mini cocktail internacional.</span></div>
+  </div>
+  <br><button class="bigbtn" onclick="show('menu')">Ir para os desafios</button>
+</section>
+
+<section id="teams" class="screen">
+  <h2>Equipas e pontuação</h2>
+  <div class="grid grid3" id="teamCards"></div>
+  <br>
+  <button class="bigbtn green" onclick="show('menu')">Entrar nos desafios</button>
+</section>
+
+<section id="score" class="screen">
+  <h2>Ranking ao vivo</h2>
+  <div id="ranking" class="grid"></div>
+  <br>
+  <button class="bigbtn red" onclick="resetScores()">Reiniciar pontuação</button>
+</section>
+
+<section id="menu" class="screen">
+  <h2>Escolhe o desafio</h2>
+  <div class="navgrid">
+    <div class="card menuCard" onclick="startMode('image')"><h3>📸 Adivinha o prato</h3><p>Imagens + origem + ingredientes.</p></div>
+    <div class="card menuCard" onclick="startMode('ingredients')"><h3>🧺 Ingredientes misteriosos</h3><p>Descobrir a entrada a partir dos ingredientes.</p></div>
+    <div class="card menuCard" onclick="startMode('haccp')"><h3>🕵️ Detetives HACCP</h3><p>Erro, risco e solução.</p></div>
+    <div class="card menuCard" onclick="startMode('vf')"><h3>✅ Verdadeiro ou Falso</h3><p>Rápido, acessível e com debate.</p></div>
+    <div class="card menuCard" onclick="show('video')"><h3>🎬 Vídeo relâmpago</h3><p>Ver, observar e responder.</p></div>
+    <div class="card menuCard" onclick="show('wheel')"><h3>🎡 Roda da Sorte</h3><p>Categoria aleatória + pergunta surpresa.</p></div>
+    <div class="card menuCard" onclick="startMode('intruso')"><h3>🚨 Prato intruso</h3><p>Descobrir o elemento que não pertence.</p></div>
+    <div class="card menuCard" onclick="show('boss')"><h3>👑 Boss Final</h3><p>Criar um cocktail internacional e defender.</p></div>
+    <div class="card menuCard" onclick="show('timer')"><h3>⏱️ Cronómetro</h3><p>Para controlar respostas e pausas.</p></div>
+  </div>
+</section>
+
+<section id="play" class="screen">
+  <div class="grid grid2">
+    <div class="card">
+      <div id="modeBadge" class="badge">Desafio</div>
+      <div id="qMedia"></div>
+      <div id="question" class="question">Pergunta</div>
+      <div id="options" class="options"></div>
+      <button class="bigbtn" onclick="reveal()">Mostrar resposta</button>
+      <button class="bigbtn secondary" onclick="speakQuestion()">Ler pergunta</button>
+      <button class="bigbtn green" onclick="nextQuestion()">Próxima</button>
+      <div id="answer" class="answer"></div>
+    </div>
+    <div class="panel">
+      <h3>Dar pontos</h3>
+      <p>Usa +1 para resposta parcial e +3 para resposta completa.</p>
+      <div id="quickScore" class="grid"></div>
+      <div class="teacherNote">
+        Sugestão: perguntar sempre “porquê?”. Mesmo quando erram, dar 1 ponto se justificarem com lógica profissional.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="video" class="screen">
+  <h2>🎬 Vídeo relâmpago</h2>
+  <p class="lead">Escolhe um vídeo curto. Vê 1 a 3 minutos e faz as perguntas de observação.</p>
+  <div class="grid grid2" id="videoGrid"></div>
+</section>
+
+<section id="wheel" class="screen">
+  <h2>🎡 Roda da Sorte Gastronómica</h2>
+  <div class="wheelWrap">
+    <div class="wheel" id="wheelObj"><span id="wheelText">RODAR</span></div>
+    <button class="bigbtn" onclick="spinWheel()">Rodar</button>
+    <div class="card" style="width:100%;max-width:900px">
+      <div class="question" id="wheelQuestion">Roda para gerar uma categoria.</div>
+      <button class="bigbtn green" onclick="startMode(currentWheelMode || 'image')">Abrir pergunta da categoria</button>
+    </div>
+  </div>
+</section>
+
+<section id="boss" class="screen">
+  <h2>👑 Boss Final — Cocktail Internacional</h2>
+  <div class="grid grid2">
+    <div class="card">
+      <h3>Missão</h3>
+      <p class="statement">Cada equipa tem de criar, teoricamente, um mini cocktail internacional para 20 clientes.</p>
+      <p>Devem escolher:</p>
+      <ul>
+        <li>3 entradas de continentes diferentes;</li>
+        <li>1 entrada fria e 1 entrada quente;</li>
+        <li>cuidados de conservação;</li>
+        <li>forma de apresentação/empratamento;</li>
+        <li>1 argumento para vender ao cliente.</li>
+      </ul>
+      <button class="bigbtn secondary" onclick="bossRandom()">Gerar restrição surpresa</button>
+      <div id="bossRestrict" class="answer show">Restrição surpresa aparece aqui.</div>
+    </div>
+    <div class="card">
+      <h3>Grelha oral de pontuação</h3>
+      <table class="table">
+        <tr><th>Critério</th><th>Pontos</th></tr>
+        <tr><td>Escolhas adequadas</td><td>0–5</td></tr>
+        <tr><td>Higiene e conservação</td><td>0–5</td></tr>
+        <tr><td>Justificação profissional</td><td>0–5</td></tr>
+        <tr><td>Criatividade e apresentação</td><td>0–5</td></tr>
+      </table>
+      <br><div id="quickScoreBoss" class="grid"></div>
+    </div>
+  </div>
+</section>
+
+<section id="timer" class="screen">
+  <h2>⏱️ Cronómetro</h2>
+  <div class="card">
+    <div class="timerBox">
+      <div class="timer" id="timerDisplay">02:00</div>
+      <button class="bigbtn" onclick="setTimer(60)">1 min</button>
+      <button class="bigbtn" onclick="setTimer(120)">2 min</button>
+      <button class="bigbtn" onclick="setTimer(300)">5 min</button>
+      <button class="bigbtn green" onclick="startTimer()">Iniciar</button>
+      <button class="bigbtn red" onclick="stopTimer()">Parar</button>
+    </div>
+  </div>
+</section>
+<div class="footerSpace"></div>
+</div>
+
+<script>
+let teams = JSON.parse(localStorage.getItem('teamsMI')||'null') || [
+  {name:'Equipa 1',score:0,emoji:'🍝'},
+  {name:'Equipa 2',score:0,emoji:'🥢'},
+  {name:'Equipa 3',score:0,emoji:'🌮'}
+];
+let currentMode='image', currentQuestion=null, currentWheelMode='image', wheelDeg=0;
+const imgBase = "https://source.unsplash.com/900x600/?";
+
+const data = {
+image:[
+{q:"Que entrada é esta?", img:"bruschetta,tomato,bread", a:"Bruschetta — Itália / Europa. Ingredientes comuns: pão, tomate, azeite, alho e manjericão.", opts:["Bruschetta","Ceviche","Gyoza","Guacamole"]},
+{q:"Que entrada é esta?", img:"guacamole,avocado,mexican", a:"Guacamole — México / América. Ingrediente principal: abacate.", opts:["Guacamole","Húmus","Tapas","Samosa"]},
+{q:"Que entrada é esta?", img:"ceviche,fish,peru", a:"Ceviche — Peru / América. Peixe marinado em citrinos, deve ser mantido no frio.", opts:["Ceviche","Bruschetta","Quiche","Spring roll"]},
+{q:"Que entrada é esta?", img:"spring rolls,vietnamese", a:"Spring rolls — Vietname/Ásia. Podem ser frescos ou fritos; atenção à conservação dos recheios.", opts:["Spring rolls","Tapas","Falafel","Crostini"]},
+{q:"Que entrada é esta?", img:"gyoza,japanese,dumpling", a:"Gyoza — Japão/Ásia. Pequenos pastéis recheados, geralmente salteados e cozidos a vapor.", opts:["Gyoza","Samosa","Empanada","Canapé"]},
+{q:"Que entrada é esta?", img:"samosa,indian,food", a:"Samosa — Índia/Ásia. Massa recheada, normalmente frita ou assada.", opts:["Samosa","Ceviche","Tapas","Bruschetta"]},
+{q:"Que entrada é esta?", img:"tapas,spanish,appetizer", a:"Tapas — Espanha/Europa. Pequenas porções servidas como acepipes.", opts:["Tapas","Guacamole","Gyoza","Ceviche"]},
+{q:"Que entrada é esta?", img:"falafel,plate", a:"Falafel — Médio Oriente/Norte de África. Bolinhos de grão ou fava, geralmente fritos.", opts:["Falafel","Bruschetta","Ceviche","Quiche"]},
+{q:"Que entrada é esta?", img:"hummus,pita", a:"Húmus — Médio Oriente. Pasta de grão, tahini, limão e azeite.", opts:["Húmus","Guacamole","Tapenade","Ceviche"]},
+{q:"Que entrada é esta?", img:"quesadilla,mexican", a:"Quesadilla — México/América. Tortilha com queijo e outros recheios.", opts:["Quesadilla","Samosa","Gyoza","Tapas"]},
+{q:"Que entrada é esta?", img:"quiche,small", a:"Mini quiche — França/Europa. Base de massa com recheio de ovos/natas e outros ingredientes.", opts:["Mini quiche","Ceviche","Falafel","Spring roll"]},
+{q:"Que entrada é esta?", img:"canape,appetizer", a:"Canapé — entrada/acepipe em pequena porção, muito usado em cocktails e eventos.", opts:["Canapé","Samosa","Gyoza","Guacamole"]}
+],
+ingredients:[
+{q:"Abacate + lima + cebola + coentros. Que entrada é?", a:"Guacamole.", opts:["Guacamole","Bruschetta","Tapas","Ceviche"]},
+{q:"Pão + tomate + azeite + alho + manjericão. Que entrada é?", a:"Bruschetta.", opts:["Bruschetta","Húmus","Gyoza","Quesadilla"]},
+{q:"Peixe fresco + lima/limão + cebola roxa + coentros. Que entrada é?", a:"Ceviche.", opts:["Ceviche","Tapas","Samosa","Falafel"]},
+{q:"Massa fina + legumes + molho agridoce. Que entrada pode ser?", a:"Spring roll.", opts:["Spring roll","Quiche","Guacamole","Canapé"]},
+{q:"Massa + recheio de legumes/carne + formato triangular. Que entrada pode ser?", a:"Samosa/chamuça.", opts:["Samosa/chamuça","Ceviche","Bruschetta","Húmus"]},
+{q:"Grão-de-bico + tahini + limão + azeite. Que entrada é?", a:"Húmus.", opts:["Húmus","Guacamole","Tapenade","Gyoza"]},
+{q:"Grão/fava + ervas + fritura. Que entrada é?", a:"Falafel.", opts:["Falafel","Quiche","Tapas","Ceviche"]},
+{q:"Tortilha + queijo + recheio + chapa. Que entrada é?", a:"Quesadilla.", opts:["Quesadilla","Spring roll","Bruschetta","Canapé"]},
+{q:"Ovo + natas + massa quebrada + recheio. Que preparação é?", a:"Mini quiche.", opts:["Mini quiche","Samosa","Ceviche","Gyoza"]},
+{q:"Arroz + alga nori + peixe/legumes. Que entrada pode ser?", a:"Sushi/maki.", opts:["Sushi/maki","Tapas","Bruschetta","Falafel"]},
+{q:"Pão pequeno + pasta/recheio + decoração. Que acepipe é?", a:"Canapé.", opts:["Canapé","Ceviche","Gyoza","Samosa"]},
+{q:"Beringela assada + alho + limão + azeite. Que pasta pode ser?", a:"Baba ganoush.", opts:["Baba ganoush","Guacamole","Tapas","Quesadilla"]}
+],
+haccp:[
+{q:"Um aluno corta frango cru e depois corta alface na mesma tábua. Qual é o erro?", a:"Contaminação cruzada. Deve usar tábuas/utensílios separados e higienizados.", opts:["Contaminação cruzada","Empratamento incorreto","Excesso de decoração","Falta de criatividade"]},
+{q:"O ceviche fica duas horas fora do frio antes de servir. Qual é o risco?", a:"Multiplicação microbiana em alimento perecível. Deve conservar refrigerado até ao serviço.", opts:["Risco microbiológico","Perda de cor apenas","Fica mais crocante","Nenhum risco"]},
+{q:"Cozinheiro manipula alimentos com cabelo solto. O que deve corrigir?", a:"Usar touca/rede e cumprir higiene pessoal.", opts:["Usar touca/rede","Usar mais sal","Mudar o prato","Aquecer o prato"]},
+{q:"Uma entrada quente chega à mesa fria. Que problema existe?", a:"Falha de serviço/temperatura. Afeta qualidade e pode afetar segurança dependendo do alimento.", opts:["Falha de temperatura","Boa prática","Melhor conservação","Decoração correta"]},
+{q:"Alimentos cozinhados guardados descobertos no frigorífico. Qual é o erro?", a:"Devem estar acondicionados, identificados e protegidos.", opts:["Falta de acondicionamento","Boa circulação de ar","Mais sabor","Nenhum erro"]},
+{q:"Provar com a colher e voltar a colocá-la na preparação. Qual é o erro?", a:"Contaminação. Deve usar colher limpa para cada prova.", opts:["Contaminação","Boa técnica","Empratamento","Conservação"]},
+{q:"Mãos lavadas só no início do dia. Está correto?", a:"Não. Devem lavar-se sempre que necessário: antes, depois de pausas, WC, lixo, alimentos crus, etc.", opts:["Não","Sim","Só se houver cliente","Só no fim"]},
+{q:"Entrada fria num buffet ao sol. Que solução?", a:"Manter em frio, proteger, repor em pequenas quantidades e controlar tempo/temperatura.", opts:["Manter frio e repor","Deixar ao sol","Misturar com quente","Tapar com guardanapo apenas"]},
+{q:"Produto sem data nem identificação no frio. Qual o problema?", a:"Falta de rastreabilidade/controlo. Deve estar identificado e datado.", opts:["Falta de identificação","Mais criatividade","Boa prática","Melhor aroma"]},
+{q:"Usar o telemóvel durante a preparação. Qual o risco?", a:"Contaminação das mãos/superfícies. Deve higienizar as mãos se tocar no telemóvel.", opts:["Contaminação","Melhor comunicação","Mais rapidez","Sem risco"]}
+],
+vf:[
+{q:"O ceviche deve ser mantido no frio até ao momento de servir.", a:"Verdadeiro.", opts:["Verdadeiro","Falso"]},
+{q:"O empratamento não influencia a perceção do cliente.", a:"Falso. A apresentação influencia a perceção de qualidade.", opts:["Verdadeiro","Falso"]},
+{q:"A ficha técnica ajuda a manter a qualidade e a quantidade das preparações.", a:"Verdadeiro.", opts:["Verdadeiro","Falso"]},
+{q:"Uma entrada pode ser fria, quente ou servida em pequenas porções.", a:"Verdadeiro.", opts:["Verdadeiro","Falso"]},
+{q:"Pode-se usar a mesma faca para alimentos crus e cozinhados sem lavar.", a:"Falso. Há risco de contaminação cruzada.", opts:["Verdadeiro","Falso"]},
+{q:"As tapas são associadas à cozinha espanhola.", a:"Verdadeiro.", opts:["Verdadeiro","Falso"]},
+{q:"Guacamole tem como ingrediente principal o tomate.", a:"Falso. O ingrediente principal é abacate.", opts:["Verdadeiro","Falso"]},
+{q:"Conservar bem é importante para segurança e qualidade.", a:"Verdadeiro.", opts:["Verdadeiro","Falso"]},
+{q:"Criatividade significa ignorar a ficha técnica.", a:"Falso. A criatividade deve respeitar técnica, higiene e objetivo do prato.", opts:["Verdadeiro","Falso"]},
+{q:"Uma entrada deve abrir o apetite e preparar a refeição.", a:"Verdadeiro.", opts:["Verdadeiro","Falso"]},
+{q:"O uniforme limpo faz parte das boas práticas de higiene.", a:"Verdadeiro.", opts:["Verdadeiro","Falso"]},
+{q:"Canapés são adequados para cocktails e eventos.", a:"Verdadeiro.", opts:["Verdadeiro","Falso"]}
+],
+intruso:[
+{q:"Qual é o intruso? Bruschetta | Tapas | Guacamole | Gelado de sobremesa", a:"Gelado de sobremesa — não é entrada/acepipe.", opts:["Bruschetta","Tapas","Guacamole","Gelado de sobremesa"]},
+{q:"Qual é o intruso? Ceviche | Sushi | Peixe cru fora do frio | Spring roll", a:"Peixe cru fora do frio — é uma prática incorreta.", opts:["Ceviche","Sushi","Peixe cru fora do frio","Spring roll"]},
+{q:"Qual é o intruso? Lavar mãos | Touca | Tábua suja | Avental limpo", a:"Tábua suja — é um erro de higiene.", opts:["Lavar mãos","Touca","Tábua suja","Avental limpo"]},
+{q:"Qual é o intruso? Itália | Espanha | México | Frigorífico", a:"Frigorífico — não é país.", opts:["Itália","Espanha","México","Frigorífico"]},
+{q:"Qual é o intruso? Abacate | Lima | Coentros | Massa folhada", a:"Massa folhada — não é ingrediente típico do guacamole.", opts:["Abacate","Lima","Coentros","Massa folhada"]},
+{q:"Qual é o intruso? Refrigeração | Congelação | Acondicionamento | Contaminação cruzada", a:"Contaminação cruzada — é risco, não técnica de conservação.", opts:["Refrigeração","Congelação","Acondicionamento","Contaminação cruzada"]},
+{q:"Qual é o intruso? Cor | Textura | Aroma | Número de telemóvel", a:"Número de telemóvel — não é critério sensorial.", opts:["Cor","Textura","Aroma","Número de telemóvel"]},
+{q:"Qual é o intruso? Ficha técnica | Receita | Improviso total | Mise en place", a:"Improviso total — em contexto profissional deve haver método e controlo.", opts:["Ficha técnica","Receita","Improviso total","Mise en place"]}
+]
+};
+
+const videos = [
+{title:"Higiene alimentar para jovens", id:"mZlUTUBPnnw", qs:["Que regra de higiene aparece no vídeo?","Que erro seria perigoso numa cozinha profissional?","Como aplicarias isto ao ceviche ou a canapés frios?"]},
+{title:"Regras de segurança alimentar", id:"RUeVNCEDbCo", qs:["Quais são as regras principais?","Qual é a regra mais importante para entradas frias?","O que pode acontecer se não cumprirmos?"]},
+{title:"O que NÃO fazer na cozinha", id:"IA8IW5abQTg", qs:["Que comportamento está errado?","Qual seria a consequência para o cliente?","Como corrigirias como chefe de equipa?"]},
+{title:"Contaminação cruzada", id:"6FZNYCni3ic", qs:["O que é contaminação cruzada?","Que utensílios devem ser separados?","Dá um exemplo com salada e carne/peixe."]},
+{title:"Street food internacional", id:"Q5Y990jK0nQ", qs:["Que entrada/acepipe viste que poderia ser servido num evento?","Que cuidados de higiene seriam necessários?","Como adaptarias para um serviço profissional?"]}
+];
+
+function save(){localStorage.setItem('teamsMI',JSON.stringify(teams));renderTeams();renderRanking();renderQuickScore();}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active'); if(id==='score')renderRanking();}
+function toggleSimple(){document.body.classList.toggle('simple');}
+function renderTeams(){
+ const box=document.getElementById('teamCards'); if(!box)return;
+ box.innerHTML=teams.map((t,i)=>`<div class="card team"><input value="${t.name}" onchange="teams[${i}].name=this.value;save()"><div class="score">${t.emoji} ${t.score}</div><div class="scoreBtns"><button class="plus" onclick="add(${i},1)">+1</button><button class="plus" onclick="add(${i},3)">+3</button><button class="plus" onclick="add(${i},5)">+5</button><button class="minus" onclick="add(${i},-1)">-1</button></div></div>`).join('');
+}
+function renderRanking(){
+ const r=document.getElementById('ranking'); if(!r)return;
+ const sorted=[...teams].sort((a,b)=>b.score-a.score);
+ r.innerHTML=sorted.map((t,i)=>`<div class="card"><h3>${i+1}. ${t.emoji} ${t.name}</h3><div class="score">${t.score} pontos</div></div>`).join('');
+}
+function renderQuickScore(){
+ ['quickScore','quickScoreBoss'].forEach(id=>{
+ const q=document.getElementById(id); if(!q)return;
+ q.innerHTML=teams.map((t,i)=>`<div class="card"><b>${t.emoji} ${t.name}</b><div class="scoreBtns"><button class="plus" onclick="add(${i},1)">+1</button><button class="plus" onclick="add(${i},3)">+3</button><button class="plus" onclick="add(${i},5)">+5</button><button class="minus" onclick="add(${i},-1)">-1</button></div></div>`).join('');
+ });
+}
+function add(i,n){teams[i].score+=n;if(teams[i].score<0)teams[i].score=0;save();}
+function resetScores(){if(confirm('Reiniciar pontuação?')){teams.forEach(t=>t.score=0);save();}}
+function startMode(m){currentMode=m;show('play');nextQuestion();}
+function nextQuestion(){
+ const arr=data[currentMode]||data.image; currentQuestion=arr[Math.floor(Math.random()*arr.length)];
+ document.getElementById('modeBadge').textContent = labelMode(currentMode);
+ document.getElementById('question').textContent = currentQuestion.q;
+ document.getElementById('answer').textContent = currentQuestion.a;
+ document.getElementById('answer').classList.remove('show');
+ const opt=document.getElementById('options');
+ opt.innerHTML=(currentQuestion.opts||[]).map(o=>`<div class="option">${o}</div>`).join('');
+ const med=document.getElementById('qMedia');
+ med.innerHTML=currentQuestion.img?`<img class="media" src="${imgBase+encodeURIComponent(currentQuestion.img)}" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;emojiHero&quot;>🍽️</div>')">`:'<div class="emojiHero">🍽️</div>';
+}
+function labelMode(m){return {image:'📸 Adivinha o prato',ingredients:'🧺 Ingredientes misteriosos',haccp:'🕵️ Detetives HACCP',vf:'✅ Verdadeiro/Falso',intruso:'🚨 Prato intruso'}[m]||'Desafio'}
+function reveal(){document.getElementById('answer').classList.add('show');}
+function speakQuestion(){let txt=document.getElementById('question').textContent; speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(txt));}
+function renderVideos(){
+ const g=document.getElementById('videoGrid'); if(!g)return;
+ g.innerHTML=videos.map((v,idx)=>`<div class="card"><h3>${idx+1}. ${v.title}</h3><iframe class="videoFrame" src="https://www.youtube.com/embed/${v.id}" allowfullscreen></iframe><h3>Perguntas:</h3><ol>${v.qs.map(q=>`<li>${q}</li>`).join('')}</ol><div class="scoreBtns">${teams.map((t,i)=>`<button class="plus" onclick="add(${i},3)">+3 ${t.emoji}</button>`).join('')}</div></div>`).join('');
+}
+function spinWheel(){
+ const cats=[['Europa','image'],['Ásia','ingredients'],['África','image'],['América','image'],['Higiene','haccp'],['Conservação','haccp'],['Empratamento','vf'],['Intruso','intruso']];
+ const pick=cats[Math.floor(Math.random()*cats.length)];
+ currentWheelMode=pick[1]; wheelDeg += 1080 + Math.floor(Math.random()*360);
+ document.getElementById('wheelObj').style.transform=`rotate(${wheelDeg}deg)`;
+ document.getElementById('wheelText').textContent=pick[0];
+ document.getElementById('wheelQuestion').textContent=`Categoria sorteada: ${pick[0]}. A equipa responde a uma pergunta surpresa.`;
+}
+function bossRandom(){
+ const arr=["Cliente intolerante à lactose.","Serviço ao ar livre num dia quente.","Evento para alunos de 15 anos.","Só podem escolher uma entrada frita.","Tem de existir uma opção vegetariana.","Um cliente não gosta de picante.","O serviço é em buffet.","Têm apenas 30 minutos de preparação.","O prato tem de ser fácil de transportar.","Devem evitar desperdício alimentar."];
+ document.getElementById('bossRestrict').textContent=arr[Math.floor(Math.random()*arr.length)];
+}
+let timer=120, interval=null;
+function setTimer(s){timer=s;drawTimer();}
+function drawTimer(){let m=String(Math.floor(timer/60)).padStart(2,'0'), sec=String(timer%60).padStart(2,'0');document.getElementById('timerDisplay').textContent=`${m}:${sec}`;}
+function startTimer(){clearInterval(interval);interval=setInterval(()=>{timer--;drawTimer();if(timer<=0){clearInterval(interval);alert('Tempo!')}} ,1000)}
+function stopTimer(){clearInterval(interval)}
+renderTeams();renderRanking();renderQuickScore();renderVideos();drawTimer();
+</script>
+</body>
+</html>
